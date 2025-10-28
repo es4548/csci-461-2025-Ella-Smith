@@ -9,6 +9,7 @@ import name1 from './pages/name1';
 import name2 from './pages/name2';
 import name3 from './pages/name3';
 import name4 from './pages/name4';
+import signup from './pages/signup';
 
 function App() {
   return (
@@ -23,7 +24,7 @@ function App() {
             <Route path="/name2" element={<Name2 />} />
             <Route path="/name3" element={<Name3 />} />
             <Route path="/name4" element={<Name4 />} />
-            <Route path="/name5" element={<Name5 />} />
+            <Route path="/Sign-up" element={<signup />} />
           </Routes>
           <Footer />
         </Box>
