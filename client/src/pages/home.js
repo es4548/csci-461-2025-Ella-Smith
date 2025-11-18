@@ -6,8 +6,9 @@ const Home = () => {
 
   useEffect(() => {
     try {
-      const hasSeen = localStorage.getItem("newsletterShown");
-      if (!hasSeen) {
+      const lastShown = localStorage.getItem("newsletterLastShown");
+
+      if (!lastShown || Date.now() - parseInt(lastShown) > 24 * 60 * 60 * 1000) {
         // Show popup after 3 seconds
         const timer = setTimeout(() => setPopupVisible(true), 3000);
         return () => clearTimeout(timer);
@@ -20,7 +21,8 @@ const Home = () => {
   const handleClose = () => {
     setPopupVisible(false);
     try {
-      localStorage.setItem("newsletterShown", "true"); // mark as seen
+      // Store the current timestamp
+      localStorage.setItem("newsletterLastShown", Date.now().toString());
     } catch (error) {
       console.warn("localStorage write failed:", error);
     }
@@ -54,7 +56,7 @@ const Home = () => {
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            zIndex: 999,
+            zIndex: 9999,
           }}
         >
           <Box
@@ -88,7 +90,7 @@ const Home = () => {
               Subscribe to our Newsletter!
             </Typography>
             <Typography gutterBottom>
-              Get the latest Pawsitively Golden updates to your email!
+              Get the latest updates to your email!
             </Typography>
 
             <Box component="form" onSubmit={handleSubmit} sx={{ mt: 2 }}>
