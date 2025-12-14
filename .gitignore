@@ -1,0 +1,15 @@
+# Ignore all node_modules
+node_modules/
+**/node_modules/
+
+# Logs
+*.log
+
+# Environment files
+.env
+
+# Build folders
+.vscode/
+
+dist/
+build/
